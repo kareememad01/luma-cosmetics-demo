@@ -78,3 +78,23 @@ footer{margin-top:50px;background:var(--ink);color:#d9cdd2;padding:24px 0;font-s
 .link{border:0;background:none;color:#999;cursor:pointer;font:inherit;font-size:13px}
 .mt{color:#888;text-align:center;padding:30px 0}
 @media(max-width:760px){.hero-in{grid-template-columns:1fr;text-align:center}.lead{margin:auto auto 18px}h1{font-size:36px}.art{order:-1}.art svg{max-width:210px}nav{display:none}.cartbtn{margin-inline-start:auto}.why,.how ol{grid-template-columns:1fr}}
+
+
+.img{overflow:hidden}
+.img .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.img .tag{z-index:1}
+.card:hover .ph,.card:hover .img svg{transform:scale(1.06)}
+.img svg{transition:transform .4s ease}
+.card{animation:up .5s ease both;animation-delay:calc(var(--i,0)*45ms);transition:transform .25s ease,box-shadow .25s ease}
+.hero-in>div:first-child{animation:up .7s ease both}
+.art svg{animation:fl 5s ease-in-out infinite,fade .9s ease both}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.btn,.add,.chip,.cartbtn{transition:background .2s,color .2s,transform .15s}
+.btn:active,.add:active,.chip:active,.cartbtn:active{transform:scale(.96)}
+.overlay{animation:fade .25s ease both}
+.it{animation:up .3s ease both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
