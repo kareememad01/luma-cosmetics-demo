@@ -7,9 +7,12 @@
 <meta name="description" content="لُمى: عناية بالبشرة والشعر ومكياج وعطور. اطلب مباشرة عبر واتساب.">
 <meta name="theme-color" content="#2b1d22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b1d22'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23d8b36a' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<meta http-equiv="Cache-Control" content="no-cache">
+<script>var LV=Math.floor(Date.now()/60000);document.write('<link rel="stylesheet" href="style.css?v='+LV+'">');</script>
+<noscript><link rel="stylesheet" href="style.css"></noscript>
 </head>
 <body>
+<div class="promo">اطلب مباشرة عبر واتساب في دقيقة · بدون تسجيل</div>
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="#top"><span class="mark"></span>لُمى<small>LUMA</small></a>
@@ -25,16 +28,18 @@
       <h1>جمالك بسيط<br><em>وثقتك أكبر</em></h1>
       <p class="lead">منتجات عناية ومكياج وعطور مختارة بعناية. اختار اللي يعجبك وابعت طلبك على واتساب في دقيقة.</p>
       <a class="btn" href="#products">تصفح المنتجات</a>
+      <ul class="stats"><li><b id="sp">١٥+</b>منتج مختار</li><li><b id="sc2">٥</b>أقسام</li><li><b>١</b>دقيقة للطلب</li></ul>
     </div>
     <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 320 320"><circle cx="160" cy="160" r="150" fill="#f3e3dc"/>
-      <rect x="110" y="90" width="50" height="150" rx="14" fill="#2b1d22"/><rect x="122" y="70" width="26" height="28" rx="6" fill="#d8b36a"/>
-      <rect x="172" y="130" width="46" height="110" rx="20" fill="#d9667f"/><rect x="182" y="108" width="26" height="28" rx="8" fill="#fff"/>
-      <ellipse cx="160" cy="246" rx="86" ry="10" fill="#00000018"/></svg>
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <svg class="bt t1" viewBox="0 0 92 128"><rect x="30" y="4" width="32" height="20" rx="5" fill="#2b1d22"/><rect x="38" y="22" width="16" height="10" fill="#d8b36a"/><rect x="14" y="30" width="64" height="94" rx="18" fill="#F4B860"/><rect x="24" y="46" width="44" height="40" rx="8" fill="#ffffffcc"/><rect x="30" y="56" width="32" height="4" rx="2" fill="#2b1d22" opacity=".6"/></svg>
+      <svg class="bt t2" viewBox="0 0 92 128"><rect x="30" y="4" width="32" height="20" rx="5" fill="#d8b36a"/><rect x="14" y="30" width="64" height="94" rx="30" fill="#d9667f"/><rect x="24" y="52" width="44" height="34" rx="8" fill="#ffffffcc"/><rect x="30" y="62" width="32" height="4" rx="2" fill="#2b1d22" opacity=".6"/></svg>
+      <svg class="bt t3" viewBox="0 0 92 128"><rect x="34" y="4" width="24" height="26" rx="6" fill="#2b1d22"/><rect x="18" y="30" width="56" height="94" rx="14" fill="#8EC9D6"/><rect x="26" y="50" width="40" height="36" rx="8" fill="#ffffffcc"/><rect x="32" y="60" width="28" height="4" rx="2" fill="#2b1d22" opacity=".6"/></svg>
     </div>
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="mq"><span>عناية بالبشرة</span><span>مكياج</span><span>عناية بالشعر</span><span>عطور</span><span>عناية بالجسم</span><span>عناية بالبشرة</span><span>مكياج</span><span>عناية بالشعر</span><span>عطور</span><span>عناية بالجسم</span><span>عناية بالبشرة</span><span>مكياج</span><span>عناية بالشعر</span><span>عطور</span><span>عناية بالجسم</span></div></div>
 <section class="why wrap" id="why">
   <div><i>◇</i><h3>تركيبات لطيفة</h3><p>مناسبة للاستخدام اليومي.</p></div>
   <div><i>◇</i><h3>أسعار واضحة</h3><p>السعر المكتوب هو سعر الطلب.</p></div>
@@ -68,6 +73,7 @@
   <div class="wrap">لُمى — علامة تجريبية خيالية لعرض الفكرة. المنتجات والأسعار للتجربة فقط.</div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="overlay" id="overlay" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
   <div class="dh"><h3>سلتك</h3><button id="closeCart" aria-label="إغلاق">✕</button></div>
@@ -81,7 +87,7 @@
   </div>
 </aside>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script>document.write('<script src="config.js?v='+LV+'"><\/script><script src="app.js?v='+LV+'"><\/script>');</script>
+<noscript><p style="text-align:center">فعّل جافاسكربت لعرض المنتجات.</p></noscript>
 </body>
 </html>
