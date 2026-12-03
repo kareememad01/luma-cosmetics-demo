@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لُمى | مستحضرات التجميل والعناية</title>
+<meta name="description" content="لُمى: عناية بالبشرة والشعر ومكياج وعطور. اطلب مباشرة عبر واتساب.">
+<meta name="theme-color" content="#2b1d22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b1d22'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23d8b36a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="mark"></span>لُمى<small>LUMA</small></a>
+    <nav><a href="#products">المنتجات</a><a href="#why">ليه لُمى</a><a href="#how">إزاي تطلب</a></nav>
+    <button class="cartbtn" id="openCart" aria-label="السلة">السلة <b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">عناية يومية بتركيبات لطيفة</p>
+      <h1>جمالك بسيط<br><em>وثقتك أكبر</em></h1>
+      <p class="lead">منتجات عناية ومكياج وعطور مختارة بعناية. اختار اللي يعجبك وابعت طلبك على واتساب في دقيقة.</p>
+      <a class="btn" href="#products">تصفح المنتجات</a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 320 320"><circle cx="160" cy="160" r="150" fill="#f3e3dc"/>
+      <rect x="110" y="90" width="50" height="150" rx="14" fill="#2b1d22"/><rect x="122" y="70" width="26" height="28" rx="6" fill="#d8b36a"/>
+      <rect x="172" y="130" width="46" height="110" rx="20" fill="#d9667f"/><rect x="182" y="108" width="26" height="28" rx="8" fill="#fff"/>
+      <ellipse cx="160" cy="246" rx="86" ry="10" fill="#00000018"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="why wrap" id="why">
+  <div><i>◇</i><h3>تركيبات لطيفة</h3><p>مناسبة للاستخدام اليومي.</p></div>
+  <div><i>◇</i><h3>أسعار واضحة</h3><p>السعر المكتوب هو سعر الطلب.</p></div>
+  <div><i>◇</i><h3>طلب سهل</h3><p>من غير تسجيل ولا دفع على الموقع.</p></div>
+</section>
+
+<main class="wrap" id="products">
+  <div class="head">
+    <h2>منتجاتنا</h2>
+    <span class="status" id="status">جاري التحميل...</span>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="ابحث عن منتج..." aria-label="بحث">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>مفيش منتجات مطابقة.</p>
+</main>
+
+<section class="how wrap" id="how">
+  <h2>إزاي تطلب؟</h2>
+  <ol>
+    <li><b>1</b>اختار المنتجات وزوّد الكمية.</li>
+    <li><b>2</b>افتح السلة واكتب اسمك وعنوانك.</li>
+    <li><b>3</b>اضغط "اطلب عبر واتساب" والرسالة تتجهز لوحدها.</li>
+  </ol>
+  <p class="note">الدفع بيتم عند الاستلام أو بالاتفاق معانا على واتساب. الموقع نفسه مبياخدش أي مدفوعات.</p>
+</section>
+
+<footer>
+  <div class="wrap">لُمى — علامة تجريبية خيالية لعرض الفكرة. المنتجات والأسعار للتجربة فقط.</div>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dh"><h3>سلتك</h3><button id="closeCart" aria-label="إغلاق">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="tot"><span>الإجمالي</span><b id="total">0</b></div>
+    <input id="cname" placeholder="الاسم">
+    <textarea id="caddr" rows="2" placeholder="العنوان / المنطقة"></textarea>
+    <button class="btn wa" id="send">اطلب عبر واتساب</button>
+    <button class="link" id="clear">تفريغ السلة</button>
+  </div>
+</aside>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
