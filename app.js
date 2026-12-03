@@ -158,6 +158,7 @@ function reveal(){
 }
 reveal();
 skeleton();
+setInterval(function(){var h=window.innerHeight*1.3;document.querySelectorAll(".rv:not(.in)").forEach(function(e){if(e.getBoundingClientRect().top<h)e.classList.add("in")})},700);
 window.addEventListener("scroll",function(){document.querySelector(".top").classList.toggle("sc",window.scrollY>10)},{passive:true});
 load();
 })();
