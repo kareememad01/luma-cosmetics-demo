@@ -83,27 +83,30 @@ function render(){
   if(cats.indexOf(cat)<0)cat="الكل";
   var ch=$("chips");ch.innerHTML="";
   cats.forEach(function(c){var b=el("button","chip"+(c===cat?" on":""),c);b.onclick=function(){cat=c;render()};ch.appendChild(b)});
+  var sp=$("sp"),sc=$("sc2");if(sp)sp.textContent=products.length.toLocaleString("ar-EG");if(sc)sc.textContent=(cats.length-1).toLocaleString("ar-EG");
   var g=$("grid");g.innerHTML="";var n=0;
   products.forEach(function(p){
     if(cat!=="الكل"&&p.category!==cat)return;
     if(query&&(p.name+" "+p.desc+" "+p.category).toLowerCase().indexOf(query)<0)return;
-    n++;var cd=el("article","card");var im=el("div","img");im.style.background=p.color+"33";im.innerHTML=bottle(p.color);
-    if(p.image){var pic=document.createElement("img");pic.alt=p.name;pic.loading="lazy";pic.decoding="async";
-      pic.onload=function(){var sv=im.querySelector("svg");if(sv)sv.remove();pic.className="ph";im.insertBefore(pic,im.firstChild);im.classList.add("hasimg")};
-      pic.onerror=function(){};pic.src=p.image}
-    cd.style.setProperty("--i",Math.min(n,12));
+    n++;var cd=el("article","card rv");var im=el("div","img");im.style.background=p.color+"33";im.innerHTML=bottle(p.color);
+    if(p.image){var pic=document.createElement("img");pic.alt=p.name;pic.decoding="async";pic.className="ph";
+      pic.onload=function(){pic.classList.add("ok");im.classList.add("hasimg");var sv=im.querySelector("svg");if(sv)sv.style.opacity="0"};
+      pic.onerror=function(){pic.remove()};im.insertBefore(pic,im.firstChild);pic.src=p.image}
+    cd.style.transitionDelay=(Math.min(n-1,5)*60)+"ms";
     if(!p.available)im.appendChild(el("span","tag out","غير متوفر"));
     else if(p.old>p.price)im.appendChild(el("span","tag","خصم "+Math.round((1-p.price/p.old)*100)+"%"));
     cd.appendChild(im);var b=el("div","cb");
     b.appendChild(el("span","cat",p.category));b.appendChild(el("h3",null,p.name));b.appendChild(el("p",null,p.desc));
     var pr=el("div","pr");pr.appendChild(el("b",null,fmt(p.price)));if(p.old>p.price)pr.appendChild(el("s",null,fmt(p.old)));b.appendChild(pr);
-    var a=el("button","add",p.available?"أضف للسلة":"غير متوفر");a.disabled=!p.available;a.onclick=function(){add(p)};b.appendChild(a);
-    cd.appendChild(b);g.appendChild(cd)});
+    var a=el("button","add",p.available?"أضف للسلة":"غير متوفر");a.disabled=!p.available;a.onclick=function(){add(p);a.classList.add("done");a.textContent="تمت الإضافة ✓";setTimeout(function(){a.classList.remove("done");a.textContent="أضف للسلة"},1200)};b.appendChild(a);
+    cd.appendChild(b);g.appendChild(cd);observe(cd)});
   $("empty").hidden=n>0;
   renderCart();
 }
 function save(){try{localStorage.setItem("luma_cart",JSON.stringify(cart))}catch(e){}}
-function add(p){cart[p.id]=(cart[p.id]||0)+1;save();renderCart();openCart()}
+function add(p){cart[p.id]=(cart[p.id]||0)+1;save();renderCart();bump();toast("أضفنا "+p.name+" للسلة")}
+function bump(){var b=$("cartCount");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},1800)}
 function lines(){
   var out=[],total=0;
   Object.keys(cart).forEach(function(id){
@@ -140,6 +143,13 @@ $("send").onclick=function(){
   var num=String(C.WHATSAPP_NUMBER||"").replace(/\D/g,"");
   window.open("https://wa.me/"+num+"?text="+encodeURIComponent(m),"_blank","noopener");
 };
+var cio=null;
+function observe(e){
+  if(!("IntersectionObserver" in window)){e.classList.add("in");return}
+  if(!cio)cio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");cio.unobserve(x.target)}})},{threshold:.08,rootMargin:"0px 0px -30px 0px"});
+  cio.observe(e);
+}
+function skeleton(){var g=$("grid");for(var i=0;i<8;i++){var s=el("div","card sk");s.innerHTML='<div class="img"></div><div class="cb"><i></i><i></i><i class="s"></i></div>';g.appendChild(s)}}
 function reveal(){
   var els=document.querySelectorAll(".why div,.how li,.head");
   if(!("IntersectionObserver" in window)){return}
@@ -147,5 +157,7 @@ function reveal(){
   els.forEach(function(x,i){x.classList.add("rv");x.style.transitionDelay=(i%3)*90+"ms";io.observe(x)});
 }
 reveal();
+skeleton();
+window.addEventListener("scroll",function(){document.querySelector(".top").classList.toggle("sc",window.scrollY>10)},{passive:true});
 load();
 })();
